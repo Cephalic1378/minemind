@@ -1,0 +1,2 @@
+# minemind
+Mine Mind (CLI)
