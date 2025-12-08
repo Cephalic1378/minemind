@@ -1,7 +1,8 @@
 # MineMind (CLI) — MVP
 Commands: show/open/flag/chord/new/save/load/quit.
 
+## Quick Start
 Run:
 ```bash
-python -m minemind
-python -m minemind --w 16 --h 16 --mines 40 --seed 1337
+pip install -e .
+python -m minemind new --w 9 --h 9 --mines 10 --seed 42
