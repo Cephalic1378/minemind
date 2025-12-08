@@ -59,3 +59,48 @@ class Board:
                 for nx,ny in neighbors(self.width,self.height,x,y):
                     if not self.is_open[ny][nx] and not self.is_flag[ny][nx] and not self.is_mine[ny][nx]:
                         dq.append((nx,ny))
+    # -------------------- persistence --------------------
+
+    def to_snapshot(self) -> dict:
+        """
+        Serialize the current board to a JSON-safe dict.
+        Only uses plain Python lists so json.dumps() works.
+        """
+        return {
+            "version": 1,
+            "w": self.width,
+            "h": self.height,
+            "n_mines": self.n_mines,
+            "seed": getattr(self.rng, "seed", None),
+            "first_click_done": self.first_click_done,
+            "lost": self.lost,
+            # grids (copy to avoid aliasing)
+            "is_mine":   [row[:] for row in self.is_mine],
+            "adj_count": [row[:] for row in self.adj_count],
+            "is_open":   [row[:] for row in self.is_open],
+            "is_flag":   [row[:] for row in self.is_flag],
+        }
+
+    @classmethod
+    def from_snapshot(cls, snap: dict) -> "Board":
+        """
+        Re-create a Board from to_snapshot() output WITHOUT regenerating mines.
+        Bypasses __init__ so nothing random happens.
+        """
+        self = cls.__new__(cls)  # do not call __init__
+        # core scalars
+        self.width  = snap["w"]
+        self.height = snap["h"]
+        self.n_mines = snap["n_mines"]
+        # RNG (seed kept for consistency; not needed after first click)
+        seed = snap.get("seed", None)
+        self.rng = RNG(seed)
+        # state flags
+        self.first_click_done = snap.get("first_click_done", True)
+        self.lost = snap.get("lost", False)
+        # grids (deep copies)
+        self.is_mine   = [row[:] for row in snap["is_mine"]]
+        self.adj_count = [row[:] for row in snap["adj_count"]]
+        self.is_open   = [row[:] for row in snap["is_open"]]
+        self.is_flag   = [row[:] for row in snap["is_flag"]]
+        return self
