@@ -48,3 +48,14 @@ or
 - Codespaces: Open the repo > Code > Open with Codespaces   
   `pip install -e . && python -m minemind new --w 9 --h 9 --mines 10 --seed 42`
 - Local: `git clone … && cd … && pip install -e . && python -m minemind new --w 9 --h 9 --mines 10 --seed 42`
+
+## Performance & Complexity
+
+See **[COMPLEXITY.md](COMPLEXITY.md)** for Big-O analysis of core operations:
+- Open, flood, chord
+- Frontier build & deterministic rule passes
+- Exact enumeration on small components
+- Rendering and snapshot I/O
+
+**Enumeration cap (`k_max`)**: This project uses `k_max = 20` for exact solving of frontier components.  
+Rationale: `2^20 ≈ 1,048,576` assignments is a practical upper bound in Python with pruning and bitsets for interactive play. Larger components are deferred to heuristics or left to player choice.
