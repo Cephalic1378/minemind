@@ -36,3 +36,9 @@ Auto (stub): 0 steps; guessing disabled in this MVP.
 minemind> save run1.json
 saved
 minemind> quit
+
+# How to play from GitHub quickly
+
+- Codespaces: Open the repo > Code > Open with Codespaces   
+  `pip install -e . && python -m minemind new --w 9 --h 9 --mines 10 --seed 42`
+- Local: `git clone … && cd … && pip install -e . && python -m minemind new --w 9 --h 9 --mines 10 --seed 42`
