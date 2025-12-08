@@ -1,8 +1,38 @@
 # MineMind (CLI) — MVP
 Commands: show/open/flag/chord/new/save/load/quit.
 
-## Quick Start
+# Quick Start
 Run:
 ```bash
 pip install -e .
 python -m minemind new --w 9 --h 9 --mines 10 --seed 42
+
+# Example Session
+
+```bash
+$ python -m minemind new --w 9 --h 9 --mines 10 --seed 42
+New game: 9x9, 10 mines, seed=42
+MineMind — type 'help' for commands.
+minemind> show
+    0  1  2  3  4  5  6  7  8
+ 0  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 1  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 2  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 3  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 4  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 5  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 6  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 7  ·  ·  ·  ·  ·  ·  ·  ·  ·
+ 8  ·  ·  ·  ·  ·  ·  ·  ·  ·
+
+minemind> open 3 3
+ok
+minemind> hint
+SAFE: (stub) — frontier/logic solver not implemented in this MVP.
+minemind> step
+Applied (stub): deterministic step placeholder (no state change).
+minemind> auto --guess --limit 100
+Auto (stub): 0 steps; guessing disabled in this MVP.
+minemind> save run1.json
+saved
+minemind> quit
