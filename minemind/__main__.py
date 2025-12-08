@@ -9,20 +9,26 @@ from minemind.core.rules import deterministic_step, deterministic_closure
 from minemind.core.frontier import build_frontier, unknown_cells
 
 # --------- simple text UI helpers ----------
-def _print_board(b: Board, out):
-    # column header
-    out.write("   " + " ".join(f"{x:2d}" for x in range(b.width)) + "\n")
+def _print_board(b, out):
+    """
+    Fixed-width, ASCII-only grid printer.
+    Each cell is 3 chars wide, so columns always line up:
+      ' . ' hidden, ' F ' flag, '   ' zero, ' 1 '..' 8 ' numbers.
+    """
+    # Header: columns as 3-wide right-aligned
+    out.write("    " + "".join(f"{x:>3}" for x in range(b.width)) + "\n")
     for y in range(b.height):
-        row = []
+        row_chunks = []
         for x in range(b.width):
             if b.is_flag[y][x]:
-                row.append("F ")
+                cell = "F"
             elif not b.is_open[y][x]:
-                row.append("· ")
+                cell = "."              # use ASCII dot for hidden
             else:
                 v = b.adj_count[y][x]
-                row.append((". " if v == 0 else f"{v:1d} ") )
-        out.write(f"{y:2d} " + "".join(row).rstrip() + "\n")
+                cell = "" if v == 0 else str(v)  # blanks for zeros
+            row_chunks.append(f"{cell:>3}")      # always width 3
+        out.write(f"{y:>3} " + "".join(row_chunks) + "\n")
 
 def _parse_xy(args):
     if len(args) != 2:
