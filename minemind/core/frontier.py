@@ -12,9 +12,8 @@ def _nbrs(w, h, x, y):
 
 def build_frontier(board):
     """
-    Return list of constraints:
-      dict(x=int,y=int, value=int, unknowns=[(x,y),...], remaining=int)
-    Only considers OPEN numbered cells (>0) that touch at least one unknown.
+    Collect constraints from OPEN numbered cells touching unknowns.
+    Returns list of dicts: {x,y,value,unknowns,remaining}.
     """
     F = []
     w, h = board.width, board.height
@@ -24,21 +23,21 @@ def build_frontier(board):
                 v = board.adj_count[y][x]
                 if v <= 0:
                     continue
-                unknowns = []
-                flags = 0
+                unknowns, flags = [], 0
                 for nx, ny in _nbrs(w, h, x, y):
                     if board.is_flag[ny][nx]:
                         flags += 1
                     elif not board.is_open[ny][nx]:
                         unknowns.append((nx, ny))
                 if unknowns:
-                    rem = v - flags
-                    F.append({"x": x, "y": y, "value": v,
-                              "unknowns": unknowns, "remaining": rem})
+                    F.append({
+                        "x": x, "y": y, "value": v,
+                        "unknowns": unknowns, "remaining": v - flags
+                    })
     return F
 
 def unknown_cells(board):
-    """All hidden, unflagged cells as (x,y)."""
+    """All hidden, unflagged cells."""
     w, h = board.width, board.height
     out = []
     for y in range(h):
