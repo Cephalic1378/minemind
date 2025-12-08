@@ -4,3 +4,4 @@ Minimal smoke tests:
 - `tests/test_board.py`: flood opening
 
 Run with: `pytest -q`
+
