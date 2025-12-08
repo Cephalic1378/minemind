@@ -1,21 +1,25 @@
-def render_board(board, reveal=False) -> str:
+CELL = 3  # width of each column (chars)
+
+def _cell(text: str) -> str:
+    # Center inside a fixed-width cell
+    return f"{text:^{CELL}}"
+
+def render_board(board, reveal: bool = False) -> str:
     """
-    ASCII-only renderer with fixed 2-char cells.
+    ASCII-only renderer with strict fixed-width cells.
     Symbols:
-      '.' = hidden, 'F' = flag, '*' = mine (reveal mode), ' ' = opened zero.
+      '.' = hidden, 'F' = flag, '*' = mine (reveal mode), ' ' (blank) = opened zero.
     """
     W, H = board.width, board.height
-
-    def cell(ch: str) -> str:
-        # right-align into 2 columns so headers/rows line up
-        return f"{ch:>2}"
-
     lines = []
-    # column header
-    lines.append("   " + "".join(cell(x) for x in range(W)))
 
+    # Column header
+    header = " " * (CELL) + "".join(_cell(str(x)) for x in range(W))
+    lines.append(header)
+
+    # Rows
     for y in range(H):
-        row = [f"{y:>2} "]  # row index + a space
+        row = [_cell(str(y))]  # row index in first cell
         for x in range(W):
             if reveal and board.is_mine[y][x]:
                 ch = "*"
@@ -26,6 +30,7 @@ def render_board(board, reveal=False) -> str:
             else:
                 n = board.adj_count[y][x]
                 ch = " " if n == 0 else str(n)
-            row.append(cell(ch))
+            row.append(_cell(ch))
         lines.append("".join(row))
+
     return "\n".join(lines)
