@@ -39,6 +39,9 @@ minemind> quit
 
 # How to play from GitHub quickly
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](
+  https://codespaces.new/Cephalic1378/minemind?quickstart=1)
+
 - Codespaces: Open the repo > Code > Open with Codespaces   
   `pip install -e . && python -m minemind new --w 9 --h 9 --mines 10 --seed 42`
 - Local: `git clone … && cd … && pip install -e . && python -m minemind new --w 9 --h 9 --mines 10 --seed 42`
